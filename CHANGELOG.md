@@ -4,7 +4,22 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This project does not yet use semantic-release automation or a machine-readable package version.
 
-## [0.5.0] - 2026-11-14
+## [0.6.0] - 2026-12-02
+
+### Added
+
+- Component 4 Batch 2.2 — Expanded dataset and MLP Deep Ensemble validation:
+    - Expanded dataset: 20,349 examples generated from 100 trajectories with high orbital diversity (`a ∈ [1.0, 4.0] AU`, `e ∈ [0.0, 0.7]`, `inc ∈ [0°, 25°]`).
+    - MLP Deep Ensemble: 5-member ensemble architecture with independent training seeds and robust checkpointing.
+    - Evaluation: Improved position and velocity prediction accuracy over original Batch 2 models, confirming mitigation of distribution shift.
+    - Validation: Diagnostic suite for calibration (disagreement vs error) and prediction performance stratified by time offset.
+    - Docs: `docs/component-4-batch-2-2-expanded-dataset.md` with full validation report.
+
+### Changed
+
+- `pyproject.toml`, `README.md` and `CHANGELOG.md`: project version updated from 0.5.0 to 0.6.0.
+- Component status: Component 4 Batch 2.2 expanded dataset generation and ensemble validation complete.
+
 
 ### Added
 

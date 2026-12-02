@@ -1,6 +1,6 @@
 """Component 4 — ML-based active learning for intelligent future observation selection.
 
-Batch 1 provides dataset infrastructure only:
+Batch 1 provides dataset infrastructure:
 
 - Dataset generation from Component 1 trajectories
 - Preprocessing and normalization
@@ -8,11 +8,16 @@ Batch 1 provides dataset infrastructure only:
 - Reproducible train/validation/test splitting by trajectory ID
 - Validation of dataset integrity
 
-No ML models, uncertainty estimation, acquisition scoring, or observation
-selection are implemented in Batch 1. Those belong to later batches.
+Batch 2 adds the first ML prediction engine:
 
-The package deliberately avoids importing PyTorch so that the dataset
-infrastructure does not require ML dependencies.
+- MLP surrogate model (configurable architecture)
+- Training pipeline with early stopping and checkpointing
+- Five-member MLP Deep Ensemble for future Cartesian state prediction
+- Ensemble disagreement-based uncertainty quantification
+
+Batch 1 modules remain free of PyTorch so that dataset infrastructure can be
+used independently of ML dependencies. Batch 2 modules (models, training,
+deep_ensemble, uncertainty) require PyTorch and import it lazily at use time.
 """
 
 from __future__ import annotations
@@ -22,4 +27,8 @@ __all__ = [
     "preprocessing",
     "dataset",
     "validation",
+    "models",
+    "training",
+    "deep_ensemble",
+    "uncertainty",
 ]

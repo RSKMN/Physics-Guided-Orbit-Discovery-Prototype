@@ -2,8 +2,8 @@
 
 A research prototype for physics-guided asteroid orbit discovery. The project combines N-body simulation, synthetic astrometry and, in later stages, orbit estimation and active observation selection.
 
-**Current version:** 0.5.0
-**Status:** Components 1 and 2 implemented and integrated; physical consistency verified (Stage 2.7.1). Component 3 complete: Phases 1–2 (observation loader, state model, trial-orbit propagation and prediction) implemented and verified; Phase 3 (orbit fitting) complete — Phase 3B residual calculation, Phase 3C Levenberg–Marquardt optimizer, Phase 3D best-fit orbit estimation; Phase 4 reproducible multi-start candidate generation; Phase 5 local uncertainty diagnostics and candidate ensemble spread/clustering diagnostics. Components 4–5 are **not implemented**.
+**Current version:** 0.6.0
+**Status:** Components 1 and 2 implemented and integrated; physical consistency verified (Stage 2.7.1). Component 3 complete: Phases 1–2 (observation loader, state model, trial-orbit propagation and prediction) implemented and verified; Phase 3 (orbit fitting) complete — Phase 3B residual calculation, Phase 3C Levenberg–Marquardt optimizer, Phase 3D best-fit orbit estimation; Phase 4 reproducible multi-start candidate generation; Phase 5 local uncertainty diagnostics and candidate ensemble spread/clustering diagnostics. Component 4 Batch 1 (dataset infrastructure) and Batch 2.2 (expanded dataset and MLP Deep Ensemble validation) implemented and validated. Component 5 is **not implemented**.
 **Baseline:** see [`docs/development/BASELINE_0.2.0.md`](docs/development/BASELINE_0.2.0.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Research motivation
@@ -206,7 +206,7 @@ The project uses `pytest`. Run the full suite from the repository root:
 .\.venv\Scripts\python.exe -m pytest tests/ -q
 ```
 
-The verified result for 0.5.0: **457 passed, 1 deselected, 0 failures** (Python 3.13.9, `.venv`).
+The verified result for 0.6.0: **526 passed, 1 deselected, 0 failures** (Python 3.13.9, `.venv`).
 
 The following read-only validation scripts were also executed and all exited with status 0:
 
@@ -279,7 +279,7 @@ The authoritative implementation order, contracts and approval gates are in [`do
 
 ## Version information
 
-- Project version: **0.5.0**, declared in `pyproject.toml`.
+- Project version: **0.6.0**, declared in `pyproject.toml`.
 - Baseline record: [`docs/development/BASELINE_0.2.0.md`](docs/development/BASELINE_0.2.0.md).
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md).
 - Build roadmap: [`docs/BUILD_ROADMAP.md`](docs/BUILD_ROADMAP.md).
