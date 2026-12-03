@@ -1,0 +1,58 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#5d7a9e', 'primaryTextColor': '#fff', 'primaryBorderColor': '#4a5d74', 'lineColor': '#6b7c8d', 'secondaryColor': '#f0f0f0', 'tertiaryColor': '#fff'}}}%%
+
+flowchart TD
+    %% Shared input layer
+    subgraph SharedInput["Shared Prediction Input Contract"]
+        I1[Inputs: (N, 7)<br/>rx, ry, rz, vx, vy, vz, dt<br/>Physical units: AU, AU/year, years]
+        IN[Normalization: standardization<br/>train-fit statistics from normalization.json]
+    end
+
+    %% Model-specific adapters
+    subgraph MLPAdapter["MLP Adapter (Batch 2)"]
+        M1[DeepEnsemble.load()<br/>member_0.pt...member_4.pt<br/>ensemble_metadata.json]
+        M2[DeepEnsemble.predict(inputs)<br/>individual (M,N,6) + mean (N,6)]
+        M3[Uncertainty: ensemble disagreement<br/>population std across members<br/>calibrated: FALSE]
+    end
+
+    subgraph GPAdapter["GP Adapter (Batch 3)"]
+        G1[SixOutputGP.load() /<br/>load_acquisition_pipeline()<br/>seed_{seed}/target_{col}/model.pth]
+        G2[SixOutputGP.predict()<br/>mean/variance/std (N,6)]
+        G3[Calibration: apply_variance_scaling()<br/>var_cal = factor × var_original<br/>calibrated: TRUE]
+    end
+
+    %% Unified output
+    subgraph UnifiedOutput["Unified Prediction Output"]
+        O1[UnifiedPredictionResult<br/>model_kind: MLP | GP<br/>mean (N, 6) physical units<br/>std / variance (N, 6) or None<br/>uncertainty_kind tag<br/>calibrated flag]
+    end
+
+    %% Batch 3 acquisition (UNCHANGED, separate)
+    subgraph Acquisition["Batch 3 Acquisition (UNCHANGED)"]
+        A1[evaluate_acquisition()<br/>direct SixOutputGP.predict()<br/>direct apply_variance_scaling()<br/>dimensionless MaxStd scoring]
+    end
+
+    %% Data flow
+    SharedInput -->|"same (N,7) input"| MLPAdapter
+    SharedInput -->|"same (N,7) input"| GPAdapter
+
+    MLPAdapter -->|"UnifiedPredictionResult<br/>calibrated: False"| UnifiedOutput
+    GPAdapter -->|"UnifiedPredictionResult<br/>calibrated: True"| UnifiedOutput
+
+    %% Acquisition is separate - NOT routed through unified facade
+    GPAdapter -.->|"direct call preserved"<br/>"not routed through facade"| Acquisition
+
+    %% Styling
+    classDef shared fill:#e8f0f7,stroke:#4a5d74,stroke-width:2px
+    classDef mlp fill:#fdf2e9,stroke:#c27ba0,stroke-width:2px
+    classDef gp fill:#e9f7ef,stroke:#6ab04c,stroke-width:2px
+    classDef unified fill:#fff3e0,stroke:#e67e22,stroke-width:2px
+    classDef acquisition fill:#f4ecf7,stroke:#8e44ad,stroke-width:2px,stroke-dasharray: 5 5
+
+    class I1,IN shared
+    class M1,M2,M3 mlp
+    class G1,G2,G3 gp
+    class O1 unified
+    class A1 acquisition
+
+    %% Note annotation
+    note1["NOTE: Batch 4 unified prediction does NOT modify<br/>the Batch 3 acquisition function. The acquisition<br/>function keeps its direct GP dependency."]
+    note1 --- A1
